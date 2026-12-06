@@ -210,6 +210,8 @@ header h1{font-size:clamp(1.5rem,4.4vw,2.6rem);letter-spacing:.4px;font-weight:7
 .hero-ic{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
 .hero-ic svg{width:30px;height:30px}
 @media(max-width:700px){.actions{grid-template-columns:1fr}.btn{width:100%}}
+.fail{color:#d0021b!important;font-weight:700!important;text-decoration:underline!important;text-underline-offset:3px}
+@media print{.fail{color:#d0021b!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -225,6 +227,7 @@ const CONFIG = {
     "Class 11": { id:"1agmqkJAsXI32Li4kN7tPVhvew9ROzkSu", tab:"11th", gid:"" },
     "Class 12": { id:"1agmqkJAsXI32Li4kN7tPVhvew9ROzkSu", tab:"12th", gid:"" }
   },
+  FAIL_BELOW: 40,               // is percentage se kam marks red/bold/underline me dikhenge
   PASS_PERCENT: 33,             // summary me pass ke liye minimum percentage
   ACADEMY: "Lt. Safiullah (Shaheed) Education Academy, Quetta",
   TAGLINE: "Result Portal",
@@ -398,9 +401,10 @@ function show(cls,r){
   const subs=SUBJECTS.filter(s=>r.marks[s]!==undefined&&r.marks[s]!=="");
   const rows=subs.map(s=>{
     const m=parseFloat(r.marks[s]);const p=isNaN(m)?0:Math.min(100,m/CONFIG.SUBJECT_TOTAL*100);
-    return `<tr><td>${s==="Bio"?"Biology":s==="Math"?"Mathematics":s==="Computer"?"Computer Science":s}</td><td class="num">${esc(r.marks[s])}</td><td><div class="meter"><i style="width:${p}%"></i></div></td></tr>`;
+    return `<tr><td>${s==="Bio"?"Biology":s==="Math"?"Mathematics":s==="Computer"?"Computer Science":s}</td><td class="num${(!isNaN(m)&&m/CONFIG.SUBJECT_TOTAL*100<CONFIG.FAIL_BELOW)?" fail":""}">${esc(r.marks[s])}</td><td><div class="meter"><i style="width:${p}%"></i></div></td></tr>`;
   }).join("");
   const pct=r.pct?(String(r.pct).includes("%")?r.pct:r.pct+"%"):"-";
+  const pv=pctNum(r);
   $("sheet").innerHTML=`
    <div class="top"><div><h2>${esc(r.name)}</h2><small>${esc(CONFIG.EXAM)} &middot; Result Card</small></div><span class="chip">${esc(cls)}</span></div>
    <div class="body">
@@ -411,7 +415,7 @@ function show(cls,r){
     <table><thead><tr><th>Subject</th><th>Marks</th><th>Performance</th></tr></thead><tbody>${rows}</tbody></table>
     <div class="stats">
       <div class="stat"><small>Total marks</small><b>${esc(r.total||"-")}</b></div>
-      <div class="stat"><small>Obtained marks</small><b>${esc(r.obtained||"-")}</b></div>
+      <div class="stat"><small>Obtained marks</small><b class="${pv<CONFIG.FAIL_BELOW?"fail":""}">${esc(r.obtained||"-")}</b></div>
       <div class="stat hl"><small>Percentage</small><b>${esc(pct)}</b></div>
       ${CONFIG.NO_GRADE_GPA.includes(cls)?"":`<div class="stat"><small>Grade</small><b>${esc(r.grade||"-")}</b></div>
       <div class="stat"><small>GPA</small><b>${esc(r.gpa||"-")}</b></div>`}
