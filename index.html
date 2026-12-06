@@ -4,13 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Student Result Portal</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#2b2326;--bur:#5c1a2d;--bur2:#7b2a42;--burd:#3f0f1f;--grey:#efebe6;--grey2:#d6cfc8;--mute:#7d746c;--line:#ddd6cf;--acc:#c4a45e;--bad:#a4161a}
+:root{--ink:#2b2326;--bur:#5c1a2d;--bur2:#7b2a42;--burd:#3f0f1f;--grey:#efebe6;--grey2:#d6cfc8;--mute:#7d746c;--line:#ddd6cf;--acc:#c27a8e;--bad:#a4161a}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,system-ui,sans-serif;background:var(--grey);color:var(--ink);min-height:100vh}
-h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--grey);color:var(--ink);min-height:100vh}
+h1,h2,h3,.serif{font-family:Arial,Helvetica,sans-serif}
 button{font-family:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .hide{display:none!important}
@@ -21,7 +19,7 @@ button{font-family:inherit;cursor:pointer}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
 #loader .ld{position:absolute;left:0;right:0;bottom:0;padding-bottom:14px;text-align:center;color:#fff;font-size:.95rem;letter-spacing:.4px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 #loader .track{height:5px;background:rgba(255,255,255,.2);margin-top:10px}
-#loader .track i{display:block;height:100%;width:0;background:#e0b94f;animation:fill 5s linear forwards}
+#loader .track i{display:block;height:100%;width:0;background:#f3c6d1;animation:fill 5s linear forwards}
 @keyframes fill{to{width:100%}}
 
 /* Header */
@@ -77,7 +75,7 @@ td.num{font-weight:700;width:80px;color:var(--bur)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:10px}
 .stat{background:var(--grey);border-radius:10px;padding:10px;text-align:center}
 .stat small{display:block;color:var(--mute);font-size:.72rem}
-.stat b{font-size:1.25rem;font-family:'Cormorant Garamond',serif;color:var(--bur);font-weight:700}
+.stat b{font-size:1.25rem;font-family:Arial,Helvetica,sans-serif;color:var(--bur);font-weight:700}
 .stat.hl{background:var(--bur)}.stat.hl small{color:#e8d7dc}.stat.hl b{color:#fff}
 .desc{margin-top:12px;text-align:center;font-size:.95rem;font-weight:600;padding:9px;border:1.5px dashed var(--acc);border-radius:10px;color:var(--burd)}
 .sign{display:none;justify-content:space-between;margin-top:34px;font-size:.8rem}
@@ -98,14 +96,14 @@ td.num{font-weight:700;width:80px;color:var(--bur)}
 }
 
 /* v4: fonts, polish, high achievers */
-header{background:radial-gradient(circle at 12% 25%,rgba(196,164,94,.22),transparent 45%),radial-gradient(circle at 88% 80%,rgba(255,255,255,.09),transparent 42%),linear-gradient(135deg,var(--burd),var(--bur) 60%,var(--bur2))}
+header{background:radial-gradient(circle at 12% 25%,rgba(194,122,142,.25),transparent 45%),radial-gradient(circle at 88% 80%,rgba(255,255,255,.09),transparent 42%),linear-gradient(135deg,var(--burd),var(--bur) 60%,var(--bur2))}
 header h1,td.num,.stat b{font-family:Arial,Helvetica,sans-serif}
 header h1{font-size:clamp(1.5rem,4.4vw,2.6rem);letter-spacing:.4px;font-weight:700}
 .stat b{font-size:1.1rem}
-.hi-btn{display:flex;width:100%;justify-content:center;align-items:center;gap:10px;margin-top:14px;background:linear-gradient(135deg,#e2c677,#b8923f);color:var(--burd);border:0;border-radius:12px;padding:15px;font-size:1.05rem;font-weight:700;box-shadow:0 8px 20px rgba(63,15,31,.18)}
+.hi-btn{display:flex;width:100%;justify-content:center;align-items:center;gap:10px;margin-top:14px;background:linear-gradient(135deg,#d98fa3,#a85a70);color:#fff;border:0;border-radius:12px;padding:15px;font-size:1.05rem;font-weight:700;box-shadow:0 8px 20px rgba(63,15,31,.18)}
 .hi-btn:hover{filter:brightness(1.06)}
-.cong{position:relative;overflow:hidden;text-align:center;color:#fff;border-radius:16px;padding:28px 16px;border-bottom:4px solid var(--acc);margin-bottom:20px;background:radial-gradient(circle at 50% 0,rgba(196,164,94,.28),transparent 60%),linear-gradient(135deg,var(--burd),var(--bur2))}
-.cong h2{font-size:clamp(2.2rem,7vw,3.6rem);color:#f0dc9c}
+.cong{position:relative;overflow:hidden;text-align:center;color:#fff;border-radius:16px;padding:28px 16px;border-bottom:4px solid var(--acc);margin-bottom:20px;background:radial-gradient(circle at 50% 0,rgba(194,122,142,.32),transparent 60%),linear-gradient(135deg,var(--burd),var(--bur2))}
+.cong h2{font-size:clamp(2.2rem,7vw,3.6rem);color:#f6dde3}
 .cong p{opacity:.9;margin-top:4px}
 .cf{position:absolute;top:-14px;width:8px;height:13px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(300px) rotate(560deg);opacity:0}}
@@ -114,7 +112,7 @@ header h1{font-size:clamp(1.5rem,4.4vw,2.6rem);letter-spacing:.4px;font-weight:7
 .podium{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
 .hc{background:#fff;border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 16px rgba(63,15,31,.08)}
 .medal{flex:none;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font:700 1.2rem Arial,sans-serif}
-.m1{background:linear-gradient(135deg,#d9b43c,#9c7612)}.m2{background:linear-gradient(135deg,#bcc0c6,#7c8088)}.m3{background:linear-gradient(135deg,#cf8f58,#8a5226)}
+.m1{background:linear-gradient(135deg,#7b2a42,#3f0f1f)}.m2{background:linear-gradient(135deg,#bcc0c6,#7c8088)}.m3{background:linear-gradient(135deg,#b89a8a,#7d5f50)}
 .hc b{display:block;font-size:1rem}.hc small{display:block;color:var(--mute);font-size:.8rem;margin-top:2px}
 .hc .pc{font:700 .95rem Arial,sans-serif;color:var(--bur);margin-top:4px}
 .none{color:var(--mute);font-size:.9rem}
@@ -144,6 +142,52 @@ header h1{font-size:clamp(1.5rem,4.4vw,2.6rem);letter-spacing:.4px;font-weight:7
  .wrap{max-width:none;padding:0}.sheet{margin:0}
  #sumView{display:none!important}
 }
+
+/* v5 */
+.cb h3{display:inline-block;background:var(--bur);color:#fff;border:0;border-radius:99px;padding:7px 22px;font-size:1.05rem;margin-bottom:14px;letter-spacing:.5px}
+.podium{grid-template-columns:repeat(3,1fr);gap:14px;align-items:end}
+.hc{display:block;text-align:center;padding:18px 12px 16px;border-radius:16px;background:#fff;border:1px solid var(--line);border-top:5px solid #9c948c;box-shadow:0 8px 18px rgba(63,15,31,.1)}
+.hc.p1{background:linear-gradient(160deg,var(--bur2),var(--burd));color:#fff;border-top-color:#f3c6d1;order:2;padding:26px 12px 22px;box-shadow:0 16px 30px rgba(63,15,31,.35)}
+.hc.p2{order:1}.hc.p3{order:3}
+.hc .rk{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--mute)}.p1 .rk{color:#f3c6d1}
+.hc .medal{margin:10px auto;width:54px;height:54px;font-size:1.4rem}
+.p1 .medal{background:#fff;color:var(--bur);box-shadow:0 0 0 5px rgba(243,198,209,.45)}
+.hc .nm{font-weight:700;font-size:1.05rem}
+.hc .gd{font-size:.78rem;opacity:.75;margin-top:2px}
+.hc .pc{font-size:1.9rem;font-weight:700;color:var(--bur);margin:10px 0 2px}.p1 .pc{color:#fff;font-size:2.3rem}
+.hc .mk{font-size:.82rem}
+.hc .ch{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.hc .ch span{background:var(--grey);color:var(--burd);padding:3px 10px;border-radius:99px;font-size:.74rem;font-weight:700}
+.p1 .ch span{background:rgba(255,255,255,.18);color:#fff}
+.hc .sn{font-size:.72rem;opacity:.65;margin-top:10px}
+@media(max-width:700px){
+ .podium{grid-template-columns:1fr}.hc.p1{order:1}.hc.p2{order:2}.hc.p3{order:3}
+ .smc{padding:10px;gap:10px}
+ .pw{flex-direction:row;align-items:center;gap:8px}
+ .pw svg{width:118px;height:118px;flex:none}
+ .lg{font-size:.72rem}
+ .sr .stats{grid-template-columns:repeat(4,1fr);gap:6px}
+ .sr .stat{padding:6px 2px}.sr .stat small{font-size:.62rem}.sr .stat b{font-size:.9rem}
+ .sr th:nth-child(3),.sr td:nth-child(3){display:none}
+ .sr th,.sr td{padding:5px 4px;font-size:.78rem}
+ .cong{padding:16px 10px}
+}
+/* print: one full A4 page */
+@media print{
+ html,body{font-size:14px}
+ .wrap{max-width:none;padding:0}
+ .sheet{width:100%;min-height:262mm;display:flex;flex-direction:column;border:2px solid var(--burd)}
+ .top{padding:20px 22px}.top h2{font-size:2rem}.top small{font-size:.95rem}
+ .chip{font-size:1rem;padding:8px 20px}
+ .body{flex:1;display:flex;flex-direction:column;padding:22px}
+ .info{gap:12px;margin-bottom:20px}.info div{padding:10px 14px}.info small{font-size:.8rem}.info b{font-size:1.15rem}
+ table{margin-bottom:22px}
+ th,td{padding:11px 12px;font-size:15px;color:#1a1a1a}th{font-size:12px}
+ .meter{height:9px}
+ .stats{gap:12px}.stat{padding:14px 8px}.stat small{font-size:.8rem}.stat b{font-size:1.6rem}
+ .desc{margin-top:22px;padding:12px;font-size:1.05rem}
+ .sign{margin-top:auto;padding-top:40px;font-size:1rem}
+}
 </style>
 </head>
 <body>
@@ -161,7 +205,7 @@ const CONFIG = {
   },
   PASS_PERCENT: 33,             // summary me pass ke liye minimum percentage
   ACADEMY: "Lt. Safiullah (Shaheed) Education Academy, Quetta",
-  TAGLINE: "Annual Result Portal",
+  TAGLINE: "Result Portal",
   EXAM: "Annual Examination 2026",
   LOADER_IMAGE: "loader.png",   // loader wali tasveer (isi folder me rakhein)
   LOGO: "",                      // optional: chhota logo, jaise "logo.png"
@@ -189,8 +233,8 @@ const CONFIG = {
       <div><label for="q">Name, roll number or serial number</label><input id="q" placeholder="e.g. Ali Khan or 12" autocomplete="off"></div>
       <button class="btn" id="go">Search result</button>
     </div>
-    <button class="hi-btn" id="hi">&#127942; High Achievers</button>
-    <button class="hi-btn alt" id="sm">&#128202; Post Exam Summary</button>
+    <button class="hi-btn" id="hi">High Achievers</button>
+    <button class="hi-btn alt" id="sm">Post Exam Summary</button>
     <div id="msg" role="alert"></div>
     <div class="marquee"><span id="mq"></span></div>
     <div id="matches"></div>
@@ -370,7 +414,7 @@ function pie(parts){
 async function showSummary(){
   $("msg").textContent="";
   if(dataReady){$("msg").style.color="var(--bur)";$("msg").textContent="Loading data, please wait...";await dataReady;$("msg").style.color="";$("msg").textContent="";}
-  const bands=[["80% and above",80,1e9,"#5c1a2d"],["70 - 79%",70,80,"#a8455f"],["60 - 69%",60,70,"#c4a45e"],["50 - 59%",50,60,"#9c948c"],["Below 50%",-1e9,50,"#d9d0c7"]];
+  const bands=[["80% and above",80,1e9,"#5c1a2d"],["70 - 79%",70,80,"#a8455f"],["60 - 69%",60,70,"#d9a0ae"],["50 - 59%",50,60,"#9c948c"],["Below 50%",-1e9,50,"#d9d0c7"]];
   let h=`<div class="cong sm"><h2>Post Exam Summary</h2><p>Class-wise result analysis and subject-wise performance</p></div>`;
   Object.keys(CONFIG.CLASSES).forEach(cls=>{
     const rows=DB[cls]||[];
@@ -409,12 +453,12 @@ async function showTop(){
       .sort((a,b)=>a.pos-b.pos||((parseFloat(b.r.pct)||0)-(parseFloat(a.r.pct)||0)));
     h+=`<div class="cb"><h3>${esc(cls)}</h3>`+(ERR[cls]?`<p class="none">${esc(ERR[cls])}</p>`:list.length?`<div class="podium">`+list.map(({r,pos})=>{
       const pct=r.pct?(String(r.pct).includes("%")?r.pct:r.pct+"%"):"-";
-      return `<div class="hc"><div class="medal m${pos}">${pos}</div><div><b>${esc(r.name)}</b><small>${ord[pos]} position &middot; S# ${esc(r.sn||"-")}</small><small>Guardian: ${esc(r.guardian||"-")}</small><small>Marks: ${esc(r.obtained||"-")} / ${esc(r.total||"-")}${hide?"":" &middot; Grade "+esc(r.grade||"-")+" &middot; GPA "+esc(r.gpa||"-")}</small><div class="pc">${esc(pct)}</div></div></div>`;
+      return `<div class="hc p${pos}"><div class="rk">${ord[pos]} Position</div><div class="medal m${pos}">${pos}</div><div class="nm">${esc(r.name)}</div><div class="gd">Guardian: ${esc(r.guardian||"-")}</div><div class="pc">${esc(pct)}</div><div class="mk">Marks ${esc(r.obtained||"-")} / ${esc(r.total||"-")}</div>${hide?"":`<div class="ch"><span>Grade ${esc(r.grade||"-")}</span><span>GPA ${esc(r.gpa||"-")}</span></div>`}<div class="sn">S# ${esc(r.sn||"-")}</div></div>`;
     }).join("")+`</div>`:`<p class="none">Position holders will appear here once results are added.</p>`)+`</div>`;
   });
   $("topBody").innerHTML=h;
   $("mainView").classList.add("hide");$("topView").classList.remove("hide");scrollTo(0,0);
-  const c=$("cong"),cols=["#e2c677","#ffffff","#c4a45e","#d98ca2"];
+  const c=$("cong"),cols=["#f3c6d1","#ffffff","#c27a8e","#d6cfc8"];
   for(let i=0;i<40;i++){const e=document.createElement("i");e.className="cf";e.style.left=Math.random()*100+"%";e.style.background=cols[i%4];e.style.animationDuration=(2+Math.random()*2.5)+"s";e.style.animationDelay=Math.random()*1.5+"s";c.appendChild(e);}
 }
 $("hi").onclick=showTop;
