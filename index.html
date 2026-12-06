@@ -14,12 +14,15 @@ button{font-family:inherit;cursor:pointer}
 .hide{display:none!important}
 
 /* Splash */
-#loader{position:fixed;inset:0;background:linear-gradient(180deg,#70027b 0%,#450263 50%,#230249 100%);z-index:99;display:flex;align-items:center;justify-content:center;overflow:hidden}
-#loader img{height:100%;width:100%;max-width:640px;object-fit:cover;animation:blink 2s ease-in-out infinite;will-change:opacity}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
-#loader .ld{position:absolute;left:0;right:0;bottom:0;padding-bottom:14px;text-align:center;color:#fff;font-size:.95rem;letter-spacing:.4px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+#loader{position:fixed;inset:0;background:#2a0640;z-index:99;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#loader .bgblur{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(28px) brightness(.75)}
+#loader .frame{position:relative;overflow:hidden;width:min(100vw,calc(100vh*.5524));height:min(100vh,calc(100vw*1.8103));width:min(100vw,calc(100dvh*.5524));height:min(100dvh,calc(100vw*1.8103));box-shadow:0 0 60px rgba(0,0,0,.45)}
+#loader img{display:block;width:100%;height:100%;object-fit:contain}
+#loader .sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.10) 42%,rgba(255,255,255,.34) 50%,rgba(255,255,255,.10) 58%,transparent 68%);transform:translateX(-130%);animation:sheen 2.4s ease-in-out infinite}
+@keyframes sheen{to{transform:translateX(130%)}}
+#loader .ld{position:absolute;left:0;right:0;bottom:0;padding-bottom:14px;text-align:center;color:#fff;font-size:.95rem;letter-spacing:.5px;text-shadow:0 1px 6px rgba(0,0,0,.7)}
 #loader .track{height:5px;background:rgba(255,255,255,.2);margin-top:10px}
-#loader .track i{display:block;height:100%;width:0;background:#f3c6d1;animation:fill 5s linear forwards}
+#loader .track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f3c6d1,#fff);animation:fill 5s linear forwards}
 @keyframes fill{to{width:100%}}
 
 /* Header */
@@ -188,6 +191,25 @@ header h1{font-size:clamp(1.5rem,4.4vw,2.6rem);letter-spacing:.4px;font-weight:7
  .desc{margin-top:22px;padding:12px;font-size:1.05rem}
  .sign{margin-top:auto;padding-top:40px;font-size:1rem}
 }
+
+/* v6 premium buttons */
+.btn,.back,.print,.hi-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:transform .2s,box-shadow .2s,filter .2s}
+.btn svg,.print svg{width:20px;height:20px;flex:none}
+.btn{background:linear-gradient(135deg,var(--bur2),var(--burd));color:#fff;border-radius:12px;padding:14px 28px;letter-spacing:.4px;box-shadow:0 8px 18px rgba(63,15,31,.28)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(63,15,31,.36);background:linear-gradient(135deg,#8e3350,var(--bur))}
+.back{background:linear-gradient(135deg,var(--bur2),var(--burd));border-radius:99px;padding:9px 26px 9px 10px;gap:12px;box-shadow:0 8px 18px rgba(63,15,31,.28);font-size:1rem}
+.back:hover{transform:translateX(-3px);filter:brightness(1.1)}
+.back .ic{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center}
+.back .ic svg{width:20px;height:20px}
+.print{border-radius:99px;padding:11px 24px;box-shadow:0 4px 12px rgba(63,15,31,.12)}
+.print:hover{transform:translateY(-2px)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.hi-btn{width:100%;margin-top:0;padding:17px 12px;border-radius:14px;font-size:1rem;letter-spacing:1.2px;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,#d0728a,#9b3a55);box-shadow:0 10px 22px rgba(155,58,85,.35);border:0;font-weight:700}
+.hi-btn.alt{background:linear-gradient(135deg,#5f7d8c,#3b5360);box-shadow:0 10px 22px rgba(59,83,96,.32)}
+.hi-btn:hover{transform:translateY(-3px);filter:brightness(1.07)}
+.hero-ic{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+.hero-ic svg{width:30px;height:30px}
+@media(max-width:700px){.actions{grid-template-columns:1fr}.btn{width:100%}}
 </style>
 </head>
 <body>
@@ -217,8 +239,12 @@ const CONFIG = {
 </script>
 
 <div id="loader">
-  <img id="loadImg" alt="Lt. Safiullah (Shaheed) Education Academy Quetta - Result Portal">
-  <div class="ld">Loading your data...<div class="track"><i></i></div></div>
+  <div class="bgblur" id="bgb"></div>
+  <div class="frame">
+    <img id="loadImg" alt="Lt. Safiullah (Shaheed) Education Academy Quetta - Result Portal">
+    <div class="sheen"></div>
+    <div class="ld">Loading your data...<div class="track"><i></i></div></div>
+  </div>
 </div>
 
 <div id="mainView">
@@ -231,10 +257,12 @@ const CONFIG = {
     <div class="search">
       <div><label for="cls">Select class</label><select id="cls"></select></div>
       <div><label for="q">Name, roll number or serial number</label><input id="q" placeholder="e.g. Ali Khan or 12" autocomplete="off"></div>
-      <button class="btn" id="go">Search result</button>
+      <button class="btn" id="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search result</button>
     </div>
-    <button class="hi-btn" id="hi">High Achievers</button>
-    <button class="hi-btn alt" id="sm">Post Exam Summary</button>
+    <div class="actions">
+      <button class="hi-btn" id="hi">High Achievers</button>
+      <button class="hi-btn alt" id="sm">Post Exam Summary</button>
+    </div>
     <div id="msg" role="alert"></div>
     <div class="marquee"><span id="mq"></span></div>
     <div id="matches"></div>
@@ -243,14 +271,14 @@ const CONFIG = {
 
 <div id="topView" class="hide">
   <div class="wrap">
-    <div class="bar"><button class="back" id="back2"><span style="font-size:1.5rem">&#8592;</span> Back to main page</button></div>
+    <div class="bar"><button class="back" id="back2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span> Back to main page</button></div>
     <div id="topBody"></div>
   </div>
 </div>
 
 <div id="sumView" class="hide">
   <div class="wrap">
-    <div class="bar"><button class="back" id="back3"><span style="font-size:1.5rem">&#8592;</span> Back to main page</button></div>
+    <div class="bar"><button class="back" id="back3"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span> Back to main page</button></div>
     <div id="sumBody"></div>
   </div>
 </div>
@@ -258,8 +286,8 @@ const CONFIG = {
 <div id="resultView" class="hide">
   <div class="wrap">
     <div class="bar">
-      <button class="back" id="back"><span style="font-size:1.5rem">&#8592;</span> Back to main page</button>
-      <button class="print" id="print">&#128424; Print result</button>
+      <button class="back" id="back"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span> Back to main page</button>
+      <button class="print" id="print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z"/></svg>Print result</button>
     </div>
     <div class="sheet" id="sheet"></div>
   </div>
@@ -329,7 +357,7 @@ function init(){
   $("acName").textContent=CONFIG.ACADEMY;
   $("tagline").textContent=CONFIG.TAGLINE;
   $("mq").textContent=CONFIG.MARQUEE+"   \u2605   "+CONFIG.MARQUEE;
-  $("loadImg").src=CONFIG.LOADER_IMAGE;
+  $("loadImg").src=CONFIG.LOADER_IMAGE;$("bgb").style.backgroundImage='url("'+CONFIG.LOADER_IMAGE+'")';
   $("loadImg").onerror=e=>e.target.classList.add("hide");
   if(CONFIG.LOGO){$("logo").src=CONFIG.LOGO;$("logo").classList.remove("hide");}
   $("cls").innerHTML=Object.keys(CONFIG.CLASSES).map(c=>`<option>${c}</option>`).join("");
@@ -401,21 +429,22 @@ $("q").addEventListener("keydown",e=>{if(e.key==="Enter")search();});
 const SUBN={Bio:"Biology",Math:"Mathematics",Computer:"Computer Science"};
 const pctNum=r=>{const v=parseFloat(String(r.pct||"").replace("%",""));return isNaN(v)?NaN:(v>0&&v<=1?v*100:v);};
 const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
-function pie(parts){
+function pie(parts,center){
   const live=parts.filter(p=>p.val>0),tot=live.reduce((a,b)=>a+b.val,0);
   if(!tot) return "";
   const R=82,C=90;let ang=-Math.PI/2;
   let o=`<svg viewBox="0 0 180 180" width="190" height="190" role="img" aria-label="Percentage distribution pie chart">`;
   if(live.length===1) o+=`<circle cx="${C}" cy="${C}" r="${R}" fill="${live[0].color}"/>`;
   else live.forEach(p=>{const a=p.val/tot*2*Math.PI,x1=C+R*Math.cos(ang),y1=C+R*Math.sin(ang);ang+=a;
-    o+=`<path d="M${C} ${C}L${x1} ${y1}A${R} ${R} 0 ${a>Math.PI?1:0} 1 ${C+R*Math.cos(ang)} ${C+R*Math.sin(ang)}Z" fill="${p.color}" stroke="#fff" stroke-width="2"/>`;});
+    o+=`<path d="M${C} ${C}L${x1} ${y1}A${R} ${R} 0 ${a>Math.PI?1:0} 1 ${C+R*Math.cos(ang)} ${C+R*Math.sin(ang)}Z" fill="${p.color}" stroke="#fff" stroke-width="3"/>`;});
+  o+=`<circle cx="${C}" cy="${C}" r="50" fill="#fff"/><text x="${C}" y="${C+2}" text-anchor="middle" font-size="22" font-weight="700" fill="#5c1a2d" font-family="Arial">${center}</text><text x="${C}" y="${C+19}" text-anchor="middle" font-size="10" fill="#7d746c" font-family="Arial">CLASS AVERAGE</text>`;
   return o+`</svg>`;
 }
 async function showSummary(){
   $("msg").textContent="";
   if(dataReady){$("msg").style.color="var(--bur)";$("msg").textContent="Loading data, please wait...";await dataReady;$("msg").style.color="";$("msg").textContent="";}
-  const bands=[["80% and above",80,1e9,"#5c1a2d"],["70 - 79%",70,80,"#a8455f"],["60 - 69%",60,70,"#d9a0ae"],["50 - 59%",50,60,"#9c948c"],["Below 50%",-1e9,50,"#d9d0c7"]];
-  let h=`<div class="cong sm"><h2>Post Exam Summary</h2><p>Class-wise result analysis and subject-wise performance</p></div>`;
+  const bands=[["80% and above",80,1e9,"#5c1a2d"],["70 - 79%",70,80,"#c2566f"],["60 - 69%",60,70,"#efb0be"],["50 - 59%",50,60,"#5f7d8c"],["Below 50%",-1e9,50,"#cbc2b8"]];
+  let h=`<div class="cong sm"><div class="hero-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h2>Post Exam Summary</h2><p>Class-wise result analysis and subject-wise performance</p></div>`;
   Object.keys(CONFIG.CLASSES).forEach(cls=>{
     const rows=DB[cls]||[];
     h+=`<div class="cb"><h3>${esc(cls)}</h3>`;
@@ -429,7 +458,7 @@ async function showSummary(){
       const a=avg(v)/CONFIG.SUBJECT_TOTAL*100,pp=v.filter(x=>x/CONFIG.SUBJECT_TOTAL*100>=CONFIG.PASS_PERCENT).length/v.length*100;
       return `<tr><td>${SUBN[s]||s}</td><td class="num">${a.toFixed(1)}%</td><td><div class="meter"><i style="width:${Math.min(100,a)}%"></i></div></td><td class="num">${pp.toFixed(0)}%</td><td class="num">${Math.max(...v)}</td></tr>`;
     }).join("");
-    h+=`<div class="smc"><div class="pw">${pie(parts)}<div class="lg">${parts.map(p=>`<div><i style="background:${p.color}"></i>${p.label}<b>${p.val} (${(p.val/pc.length*100).toFixed(0)}%)</b></div>`).join("")}</div></div>
+    h+=`<div class="smc"><div class="pw">${pie(parts,avg(pc).toFixed(1)+"%")}<div class="lg">${parts.map(p=>`<div><i style="background:${p.color}"></i>${p.label}<b>${p.val} (${(p.val/pc.length*100).toFixed(0)}%)</b></div>`).join("")}</div></div>
     <div class="sr"><div class="stats">
       <div class="stat"><small>Students</small><b>${rows.length}</b></div>
       <div class="stat"><small>Class average</small><b>${avg(pc).toFixed(1)}%</b></div>
@@ -446,7 +475,7 @@ async function showTop(){
   $("msg").textContent="";
   if(dataReady){$("msg").style.color="var(--bur)";$("msg").textContent="Loading data, please wait...";await dataReady;$("msg").style.color="";$("msg").textContent="";}
   const ord=["","1st","2nd","3rd"];
-  let h=`<div class="cong" id="cong"><h2>Congratulations!</h2><p>Our high achievers &mdash; top 3 position holders of every class</p></div>`;
+  let h=`<div class="cong" id="cong"><div class="hero-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></div><h2>Congratulations!</h2><p>Our high achievers &mdash; top 3 position holders of every class</p></div>`;
   Object.keys(CONFIG.CLASSES).forEach(cls=>{
     const hide=CONFIG.NO_GRADE_GPA.includes(cls);
     const list=DB[cls].map(r=>({r,pos:parseInt(r.position)})).filter(x=>x.pos>=1&&x.pos<=3)
