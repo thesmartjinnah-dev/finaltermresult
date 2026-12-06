@@ -17,13 +17,12 @@ button{font-family:inherit;cursor:pointer}
 
 /* Splash */
 #loader{position:fixed;inset:0;background:linear-gradient(180deg,#70027b 0%,#450263 50%,#230249 100%);z-index:99;display:flex;align-items:center;justify-content:center;overflow:hidden}
-#loader img{height:100%;width:100%;max-width:640px;object-fit:cover;animation:blink 2s ease-in-out infinite}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+#loader img{height:100%;width:100%;max-width:640px;object-fit:cover;animation:blink 2s ease-in-out infinite;will-change:opacity}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
 #loader .ld{position:absolute;left:0;right:0;bottom:0;padding-bottom:14px;text-align:center;color:#fff;font-size:.95rem;letter-spacing:.4px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 #loader .track{height:5px;background:rgba(255,255,255,.2);margin-top:10px}
 #loader .track i{display:block;height:100%;width:0;background:#e0b94f;animation:fill 5s linear forwards}
 @keyframes fill{to{width:100%}}
-@media (prefers-reduced-motion:reduce){#loader img{animation:none}}
 
 /* Header */
 header{background:linear-gradient(135deg,var(--burd),var(--bur) 60%,var(--bur2));color:#fff;padding:38px 20px 76px;text-align:center;border-bottom:4px solid var(--acc)}
@@ -132,6 +131,19 @@ header h1{font-size:clamp(1.5rem,4.4vw,2.6rem);letter-spacing:.4px;font-weight:7
  .sign{margin-top:20px}
  .sheet{border:1.5px solid var(--burd)}
 }
+
+.hi-btn.alt{background:linear-gradient(135deg,var(--bur2),var(--burd));color:#fff}
+.cong.sm h2{font-size:clamp(1.8rem,5.5vw,2.8rem)}
+.smc{display:grid;grid-template-columns:230px 1fr;gap:16px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:14px;padding:16px;box-shadow:0 6px 16px rgba(63,15,31,.08)}
+.pw{display:flex;flex-direction:column;align-items:center;gap:10px}
+.lg{font-size:.8rem;width:100%}.lg div{display:flex;align-items:center;gap:6px;padding:2px 0}.lg i{width:11px;height:11px;border-radius:3px;flex:none;border:1px solid #0002}.lg b{margin-left:auto;font-family:Arial,sans-serif}
+.sr table{margin:12px 0 0}
+@media(max-width:700px){.smc{grid-template-columns:1fr}}
+@media print{
+ html,body{min-height:0!important;height:auto!important;margin:0}
+ .wrap{max-width:none;padding:0}.sheet{margin:0}
+ #sumView{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -139,24 +151,30 @@ header h1{font-size:clamp(1.5rem,4.4vw,2.6rem);letter-spacing:.4px;font-weight:7
 <!-- ============ CONFIG: yahan apni settings bharein ============ -->
 <script>
 const CONFIG = {
-  SHEET_ID: "1agmqkJAsXI32Li4kN7tPVhvew9ROzkSu",
-  // Class ka naam  ->  Sheet ke tab (worksheet) ka bilkul sahi naam
-  TABS: { "Class 9":"9th", "Class 10":"10th", "Class 11":"11th", "Class 12":"12th" },
-  ACADEMY: "Lt Safiullah (Shaheed) Education Academy, Quetta",
-  TAGLINE: "Session 2026-2027 - Result Portal",
+  // Har class ki apni sheet: id = Google Sheet ID, tab = tab ka naam, gid = (optional) tab ka gid number.
+  // Agar gid likhein to wohi use hoga, warna tab ka naam.
+  CLASSES: {
+    "Class 9":  { id:"1agmqkJAsXI32Li4kN7tPVhvew9ROzkSu", tab:"9th",  gid:"" },
+    "Class 10": { id:"1agmqkJAsXI32Li4kN7tPVhvew9ROzkSu", tab:"10th", gid:"" },
+    "Class 11": { id:"1agmqkJAsXI32Li4kN7tPVhvew9ROzkSu", tab:"11th", gid:"" },
+    "Class 12": { id:"1agmqkJAsXI32Li4kN7tPVhvew9ROzkSu", tab:"12th", gid:"" }
+  },
+  PASS_PERCENT: 33,             // summary me pass ke liye minimum percentage
+  ACADEMY: "Lt. Safiullah (Shaheed) Education Academy, Quetta",
+  TAGLINE: "Annual Result Portal",
   EXAM: "Annual Examination 2026",
   LOADER_IMAGE: "loader.png",   // loader wali tasveer (isi folder me rakhein)
   LOGO: "",                      // optional: chhota logo, jaise "logo.png"
   NO_GRADE_GPA: ["Class 10","Class 12"],   // in classes me Grade aur GPA nahi dikhenge
   SUBJECT_TOTAL: 60,            // har subject ke total marks (progress bar ke liye)
   MIN_LOADING_MS: 5000,
-  MARQUEE: "Welcome to Lt. Safiullah (Shaheed) Education Academy, Quetta — Learning Today, Leading Tomorrow. Our dedicated faculty, modern computer lab and disciplined environment help every student reach their full potential. Admissions are open. Congratulations to all successful students!"
+  MARQUEE: "Welcome to Lt. Safiullah (Shaheed) Education Academy, Quetta — Learning Today, Leading Tomorrow. Our dedicated faculty, modern labs and disciplined environment help every student reach their full potential. Admissions are open for the new session. Congratulations to all successful students!"
 };
 </script>
 
 <div id="loader">
   <img id="loadImg" alt="Lt. Safiullah (Shaheed) Education Academy Quetta - Result Portal">
-  <div class="ld">Loading your results...<div class="track"><i></i></div></div>
+  <div class="ld">Loading your data...<div class="track"><i></i></div></div>
 </div>
 
 <div id="mainView">
@@ -172,6 +190,7 @@ const CONFIG = {
       <button class="btn" id="go">Search result</button>
     </div>
     <button class="hi-btn" id="hi">&#127942; High Achievers</button>
+    <button class="hi-btn alt" id="sm">&#128202; Post Exam Summary</button>
     <div id="msg" role="alert"></div>
     <div class="marquee"><span id="mq"></span></div>
     <div id="matches"></div>
@@ -182,6 +201,13 @@ const CONFIG = {
   <div class="wrap">
     <div class="bar"><button class="back" id="back2"><span style="font-size:1.5rem">&#8592;</span> Back to main page</button></div>
     <div id="topBody"></div>
+  </div>
+</div>
+
+<div id="sumView" class="hide">
+  <div class="wrap">
+    <div class="bar"><button class="back" id="back3"><span style="font-size:1.5rem">&#8592;</span> Back to main page</button></div>
+    <div id="sumBody"></div>
   </div>
 </div>
 
@@ -236,11 +262,21 @@ function toRows(csv){
     return o;
   }).filter(o=>o.name);
 }
+const ERR={};
 async function loadTab(cls){
-  const url=`https://docs.google.com/spreadsheets/d/${CONFIG.SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(CONFIG.TABS[cls])}`;
-  const res=await fetch(url);
-  if(!res.ok) throw new Error("HTTP "+res.status);
-  DB[cls]=toRows(await res.text());
+  const c=CONFIG.CLASSES[cls];
+  try{
+    if(!c.id||c.id.startsWith("YAHAN")) throw new Error("Sheet ID missing");
+    const which=c.gid?`gid=${encodeURIComponent(c.gid)}`:`sheet=${encodeURIComponent(c.tab)}`;
+    const res=await fetch(`https://docs.google.com/spreadsheets/d/${c.id}/gviz/tq?tqx=out:csv&${which}`,{cache:"no-store"});
+    if(!res.ok) throw new Error("HTTP "+res.status);
+    const t=await res.text();
+    if(/^\s*<(!doctype|html)/i.test(t)) throw new Error("Sheet is not public");
+    DB[cls]=toRows(t);
+  }catch(e){
+    DB[cls]=[];
+    ERR[cls]=cls+": data could not be loaded. Share the sheet as 'Anyone with the link - Viewer' and check its ID and tab name/gid in CONFIG.";
+  }
 }
 
 // ---- Init ----
@@ -252,13 +288,12 @@ function init(){
   $("loadImg").src=CONFIG.LOADER_IMAGE;
   $("loadImg").onerror=e=>e.target.classList.add("hide");
   if(CONFIG.LOGO){$("logo").src=CONFIG.LOGO;$("logo").classList.remove("hide");}
-  $("cls").innerHTML=Object.keys(CONFIG.TABS).map(c=>`<option>${c}</option>`).join("");
+  $("cls").innerHTML=Object.keys(CONFIG.CLASSES).map(c=>`<option>${c}</option>`).join("");
   const t0=Date.now();
   const done=()=>setTimeout(()=>$("loader").classList.add("hide"),Math.max(0,CONFIG.MIN_LOADING_MS-(Date.now()-t0)));
-  if(CONFIG.SHEET_ID.startsWith(1agmqkJAsXI32Li4kN7tPVhvew9ROzkSu)){dataError="Please add your Google Sheet ID in CONFIG at the top of index.html.";$("msg").textContent=dataError;done();return;}
-  dataReady=Promise.all(Object.keys(CONFIG.TABS).map(loadTab)).catch(()=>{
-    dataError="Could not load data. Make sure the sheet is shared as 'Anyone with the link can view' and the tab names in CONFIG match exactly.";
-    $("msg").textContent=dataError;
+  dataReady=Promise.all(Object.keys(CONFIG.CLASSES).map(loadTab)).then(()=>{
+    const bad=Object.values(ERR);
+    if(bad.length) $("msg").textContent=bad.join("  ");
   });
   dataReady.then(done);
 }
@@ -266,9 +301,9 @@ function init(){
 // ---- Search ----
 async function search(){
   $("msg").textContent="";$("matches").innerHTML="";
-  if(dataReady){$("msg").style.color="var(--green)";$("msg").textContent="Loading data, please wait...";await dataReady;$("msg").style.color="";$("msg").textContent="";}
-  if(dataError){$("msg").textContent=dataError;return;}
+  if(dataReady){$("msg").style.color="var(--bur)";$("msg").textContent="Loading data, please wait...";await dataReady;$("msg").style.color="";$("msg").textContent="";}
   const cls=$("cls").value,q=$("q").value.trim();
+  if(ERR[cls]){$("msg").textContent=ERR[cls];return;}
   if(!q){$("msg").textContent="Enter a name, roll number or serial number.";return;}
   const nq=norm(q);
   const exact=DB[cls].filter(r=>String(r.sn).trim()===q);
@@ -318,19 +353,61 @@ function show(cls,r){
 
 $("go").onclick=search;
 $("q").addEventListener("keydown",e=>{if(e.key==="Enter")search();});
-function goMain(){["resultView","topView"].forEach(v=>$(v).classList.add("hide"));$("mainView").classList.remove("hide");$("q").value="";$("matches").innerHTML="";$("msg").textContent="";scrollTo(0,0);}
-$("back").onclick=goMain;$("back2").onclick=goMain;
+
+const SUBN={Bio:"Biology",Math:"Mathematics",Computer:"Computer Science"};
+const pctNum=r=>{const v=parseFloat(String(r.pct||"").replace("%",""));return isNaN(v)?NaN:(v>0&&v<=1?v*100:v);};
+const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+function pie(parts){
+  const live=parts.filter(p=>p.val>0),tot=live.reduce((a,b)=>a+b.val,0);
+  if(!tot) return "";
+  const R=82,C=90;let ang=-Math.PI/2;
+  let o=`<svg viewBox="0 0 180 180" width="190" height="190" role="img" aria-label="Percentage distribution pie chart">`;
+  if(live.length===1) o+=`<circle cx="${C}" cy="${C}" r="${R}" fill="${live[0].color}"/>`;
+  else live.forEach(p=>{const a=p.val/tot*2*Math.PI,x1=C+R*Math.cos(ang),y1=C+R*Math.sin(ang);ang+=a;
+    o+=`<path d="M${C} ${C}L${x1} ${y1}A${R} ${R} 0 ${a>Math.PI?1:0} 1 ${C+R*Math.cos(ang)} ${C+R*Math.sin(ang)}Z" fill="${p.color}" stroke="#fff" stroke-width="2"/>`;});
+  return o+`</svg>`;
+}
+async function showSummary(){
+  $("msg").textContent="";
+  if(dataReady){$("msg").style.color="var(--bur)";$("msg").textContent="Loading data, please wait...";await dataReady;$("msg").style.color="";$("msg").textContent="";}
+  const bands=[["80% and above",80,1e9,"#5c1a2d"],["70 - 79%",70,80,"#a8455f"],["60 - 69%",60,70,"#c4a45e"],["50 - 59%",50,60,"#9c948c"],["Below 50%",-1e9,50,"#d9d0c7"]];
+  let h=`<div class="cong sm"><h2>Post Exam Summary</h2><p>Class-wise result analysis and subject-wise performance</p></div>`;
+  Object.keys(CONFIG.CLASSES).forEach(cls=>{
+    const rows=DB[cls]||[];
+    h+=`<div class="cb"><h3>${esc(cls)}</h3>`;
+    const pc=rows.map(pctNum).filter(v=>!isNaN(v));
+    if(ERR[cls]||!pc.length){h+=`<p class="none">${esc(ERR[cls]||"No results added yet for this class.")}</p></div>`;return;}
+    const parts=bands.map(b=>({label:b[0],color:b[3],val:pc.filter(v=>v>=b[1]&&v<b[2]).length}));
+    const pass=pc.filter(v=>v>=CONFIG.PASS_PERCENT).length;
+    const subs=SUBJECTS.map(s=>{
+      const v=rows.map(r=>parseFloat(r.marks[s])).filter(x=>!isNaN(x));
+      if(!v.length) return "";
+      const a=avg(v)/CONFIG.SUBJECT_TOTAL*100,pp=v.filter(x=>x/CONFIG.SUBJECT_TOTAL*100>=CONFIG.PASS_PERCENT).length/v.length*100;
+      return `<tr><td>${SUBN[s]||s}</td><td class="num">${a.toFixed(1)}%</td><td><div class="meter"><i style="width:${Math.min(100,a)}%"></i></div></td><td class="num">${pp.toFixed(0)}%</td><td class="num">${Math.max(...v)}</td></tr>`;
+    }).join("");
+    h+=`<div class="smc"><div class="pw">${pie(parts)}<div class="lg">${parts.map(p=>`<div><i style="background:${p.color}"></i>${p.label}<b>${p.val} (${(p.val/pc.length*100).toFixed(0)}%)</b></div>`).join("")}</div></div>
+    <div class="sr"><div class="stats">
+      <div class="stat"><small>Students</small><b>${rows.length}</b></div>
+      <div class="stat"><small>Class average</small><b>${avg(pc).toFixed(1)}%</b></div>
+      <div class="stat hl"><small>Pass percentage</small><b>${(pass/pc.length*100).toFixed(0)}%</b></div>
+      <div class="stat"><small>Highest</small><b>${Math.max(...pc).toFixed(1)}%</b></div></div>
+    <table><thead><tr><th>Subject</th><th>Average</th><th></th><th>Pass %</th><th>Highest</th></tr></thead><tbody>${subs}</tbody></table></div></div></div>`;
+  });
+  $("sumBody").innerHTML=h;
+  $("mainView").classList.add("hide");$("sumView").classList.remove("hide");scrollTo(0,0);
+}
+function goMain(){["resultView","topView","sumView"].forEach(v=>$(v).classList.add("hide"));$("mainView").classList.remove("hide");$("q").value="";$("matches").innerHTML="";$("msg").textContent="";scrollTo(0,0);}
+$("back").onclick=goMain;$("back2").onclick=goMain;$("back3").onclick=goMain;$("sm").onclick=showSummary;
 async function showTop(){
   $("msg").textContent="";
   if(dataReady){$("msg").style.color="var(--bur)";$("msg").textContent="Loading data, please wait...";await dataReady;$("msg").style.color="";$("msg").textContent="";}
-  if(dataError){$("msg").textContent=dataError;return;}
   const ord=["","1st","2nd","3rd"];
   let h=`<div class="cong" id="cong"><h2>Congratulations!</h2><p>Our high achievers &mdash; top 3 position holders of every class</p></div>`;
-  Object.keys(CONFIG.TABS).forEach(cls=>{
+  Object.keys(CONFIG.CLASSES).forEach(cls=>{
     const hide=CONFIG.NO_GRADE_GPA.includes(cls);
     const list=DB[cls].map(r=>({r,pos:parseInt(r.position)})).filter(x=>x.pos>=1&&x.pos<=3)
       .sort((a,b)=>a.pos-b.pos||((parseFloat(b.r.pct)||0)-(parseFloat(a.r.pct)||0)));
-    h+=`<div class="cb"><h3>${esc(cls)}</h3>`+(list.length?`<div class="podium">`+list.map(({r,pos})=>{
+    h+=`<div class="cb"><h3>${esc(cls)}</h3>`+(ERR[cls]?`<p class="none">${esc(ERR[cls])}</p>`:list.length?`<div class="podium">`+list.map(({r,pos})=>{
       const pct=r.pct?(String(r.pct).includes("%")?r.pct:r.pct+"%"):"-";
       return `<div class="hc"><div class="medal m${pos}">${pos}</div><div><b>${esc(r.name)}</b><small>${ord[pos]} position &middot; S# ${esc(r.sn||"-")}</small><small>Guardian: ${esc(r.guardian||"-")}</small><small>Marks: ${esc(r.obtained||"-")} / ${esc(r.total||"-")}${hide?"":" &middot; Grade "+esc(r.grade||"-")+" &middot; GPA "+esc(r.gpa||"-")}</small><div class="pc">${esc(pct)}</div></div></div>`;
     }).join("")+`</div>`:`<p class="none">Position holders will appear here once results are added.</p>`)+`</div>`;
