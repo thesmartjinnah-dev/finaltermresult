@@ -142,21 +142,21 @@ const CONFIG = {
   SHEET_ID: "1agmqkJAsXI32Li4kN7tPVhvew9ROzkSu",
   // Class ka naam  ->  Sheet ke tab (worksheet) ka bilkul sahi naam
   TABS: { "Class 9":"9th", "Class 10":"10th", "Class 11":"11th", "Class 12":"12th" },
-  ACADEMY: "Lt. Safiullah (Shaheed) Education Academy, Quetta",
-  TAGLINE: "Annual Result Portal",
+  ACADEMY: "Lt Safiullah (Shaheed) Education Academy, Quetta",
+  TAGLINE: "Session 2026-2027 - Result Portal",
   EXAM: "Annual Examination 2026",
   LOADER_IMAGE: "loader.png",   // loader wali tasveer (isi folder me rakhein)
   LOGO: "",                      // optional: chhota logo, jaise "logo.png"
   NO_GRADE_GPA: ["Class 10","Class 12"],   // in classes me Grade aur GPA nahi dikhenge
   SUBJECT_TOTAL: 60,            // har subject ke total marks (progress bar ke liye)
   MIN_LOADING_MS: 5000,
-  MARQUEE: "Welcome to Lt. Safiullah (Shaheed) Education Academy, Quetta — Learning Today, Leading Tomorrow. Our dedicated faculty, modern labs and disciplined environment help every student reach their full potential. Admissions are open for the new session. Congratulations to all successful students!"
+  MARQUEE: "Welcome to Lt. Safiullah (Shaheed) Education Academy, Quetta — Learning Today, Leading Tomorrow. Our dedicated faculty, modern computer lab and disciplined environment help every student reach their full potential. Admissions are open. Congratulations to all successful students!"
 };
 </script>
 
 <div id="loader">
   <img id="loadImg" alt="Lt. Safiullah (Shaheed) Education Academy Quetta - Result Portal">
-  <div class="ld">Loading your data...<div class="track"><i></i></div></div>
+  <div class="ld">Loading your results...<div class="track"><i></i></div></div>
 </div>
 
 <div id="mainView">
@@ -255,7 +255,7 @@ function init(){
   $("cls").innerHTML=Object.keys(CONFIG.TABS).map(c=>`<option>${c}</option>`).join("");
   const t0=Date.now();
   const done=()=>setTimeout(()=>$("loader").classList.add("hide"),Math.max(0,CONFIG.MIN_LOADING_MS-(Date.now()-t0)));
-  if(CONFIG.SHEET_ID.startsWith("YAHAN")){dataError="Please add your Google Sheet ID in CONFIG at the top of index.html.";$("msg").textContent=dataError;done();return;}
+  if(CONFIG.SHEET_ID.startsWith(1agmqkJAsXI32Li4kN7tPVhvew9ROzkSu)){dataError="Please add your Google Sheet ID in CONFIG at the top of index.html.";$("msg").textContent=dataError;done();return;}
   dataReady=Promise.all(Object.keys(CONFIG.TABS).map(loadTab)).catch(()=>{
     dataError="Could not load data. Make sure the sheet is shared as 'Anyone with the link can view' and the tab names in CONFIG match exactly.";
     $("msg").textContent=dataError;
