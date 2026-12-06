@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Result Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0e2a22;--green:#0f4a3a;--green2:#1b6b55;--gold:#c9962b;--bg:#eef3f0;--card:#fff;--line:#d9e3de;--mute:#5d726a;--bad:#b3261e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+h1,h2,h3,.serif{font-family:'Source Serif 4',Georgia,serif}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hide{display:none!important}
+
+/* Loader */
+#loader{position:fixed;inset:0;background:linear-gradient(180deg,#70027b 0%,#450263 50%,#230249 100%);z-index:99;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#loader img{height:100%;width:100%;max-width:640px;object-fit:cover;animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+#loader .ld{position:absolute;left:0;right:0;bottom:0;padding:0 0 14px;text-align:center;color:#fff;font-size:.95rem;letter-spacing:.4px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+#loader .track{height:5px;background:rgba(255,255,255,.2);margin-top:10px}
+#loader .track i{display:block;height:100%;width:0;background:var(--gold);animation:fill 4s linear forwards}
+@keyframes fill{to{width:100%}}
+@media (prefers-reduced-motion:reduce){#loader img{animation:none}}
+
+/* Header */
+header{background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;padding:34px 20px 70px;text-align:center;border-bottom:5px solid var(--gold)}
+header .logo{height:70px;margin-bottom:10px;border-radius:8px}
+header h1{font-size:clamp(1.7rem,4.5vw,2.8rem)}
+header p{opacity:.85;margin-top:6px}
+
+/* Search */
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+.search{background:var(--card);border-radius:16px;box-shadow:0 12px 34px rgba(14,42,34,.15);padding:24px;margin-top:-42px;display:grid;grid-template-columns:200px 1fr auto;gap:12px;align-items:end}
+.search label{display:block;font-size:.85rem;font-weight:600;color:var(--mute);margin-bottom:6px}
+select,input{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+select:focus,input:focus{border-color:var(--green2);outline:none}
+.btn{background:var(--gold);color:#201500;border:0;padding:14px 26px;border-radius:10px;font-weight:700;font-size:1rem}
+.btn:hover{filter:brightness(1.07)}
+#msg{margin-top:12px;color:var(--bad);font-weight:500;min-height:1.2em;text-align:center}
+
+/* Marquee */
+.marquee{margin-top:22px;background:var(--green);color:#fff;border-radius:12px;overflow:hidden;white-space:nowrap;padding:12px 0;border-left:6px solid var(--gold)}
+.marquee span{display:inline-block;padding-left:100%;animation:mq 45s linear infinite}
+.marquee:hover span{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-100%)}}
+
+/* Match list */
+#matches{margin-top:20px;display:grid;gap:10px}
+.match{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px 18px;display:flex;justify-content:space-between;gap:10px;text-align:left;width:100%;font-size:1rem;color:var(--ink)}
+.match:hover{border-color:var(--green2)}
+.match small{color:var(--mute)}
+
+/* Result */
+#resultView{padding-bottom:50px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 0;flex-wrap:wrap}
+.back{background:var(--green);color:#fff;border:0;border-radius:12px;padding:15px 28px;font-size:1.1rem;font-weight:700;display:flex;gap:10px;align-items:center}
+.back:hover{background:var(--green2)}
+.print{background:#fff;border:2px solid var(--green);color:var(--green);border-radius:12px;padding:13px 22px;font-weight:700;font-size:1rem}
+.print:hover{background:var(--green);color:#fff}
+.sheet{background:var(--card);border-radius:16px;box-shadow:0 10px 30px rgba(14,42,34,.12);overflow:hidden;border:1px solid var(--line)}
+.sheet .top{background:var(--green);color:#fff;text-align:center;padding:22px 16px;border-bottom:5px solid var(--gold)}
+.sheet .top h2{font-size:1.7rem}
+.sheet .top p{opacity:.85}
+.body{padding:24px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:26px}
+.info div{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.info small{display:block;color:var(--mute);font-size:.8rem;margin-bottom:3px}
+.info b{font-size:1.05rem}
+table{width:100%;border-collapse:collapse;margin-bottom:26px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#f2f7f4;font-size:.85rem;color:var(--mute)}
+td.num{font-weight:700;width:90px}
+.meter{height:10px;background:#e6eeea;border-radius:99px;overflow:hidden;min-width:120px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--green2),var(--gold));border-radius:99px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.stat{background:#f2f7f4;border-radius:12px;padding:16px;text-align:center}
+.stat small{display:block;color:var(--mute);font-size:.8rem}
+.stat b{font-size:1.6rem;font-family:'Source Serif 4',serif;color:var(--green)}
+.stat.hl{background:var(--green);}
+.stat.hl small{color:#cfe3da}.stat.hl b{color:var(--gold)}
+.desc{margin-top:20px;text-align:center;font-size:1.15rem;font-weight:600;padding:14px;border:2px dashed var(--gold);border-radius:12px}
+.sign{display:none;justify-content:space-between;margin-top:60px;font-size:.9rem}
+footer{text-align:center;color:var(--mute);font-size:.85rem;padding:30px 16px}
+
+@media(max-width:700px){.search{grid-template-columns:1fr}.body{padding:14px}th,td{padding:9px 8px}}
+@media print{
+ body{background:#fff}
+ #loader,header,.search,.marquee,#matches,.bar,footer,#mainView{display:none!important}
+ #resultView{display:block!important;padding:0}
+ .sheet{box-shadow:none;border:1px solid #000}
+ .sheet .top,.stat.hl,th,.stat{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .sign{display:flex}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ CONFIG: yahan apni settings bharein ============ -->
+<script>
+const CONFIG = {
+  SHEET_ID: "1agmqkJAsXI32Li4kN7tPVhvew9ROzkSu",
+  // Class ka naam  ->  Sheet ke tab (worksheet) ka bilkul sahi naam
+  TABS: { "Class 9":"9th", "Class 10":"10th", "Class 11":"11th", "Class 12":"12th" },
+  ACADEMY: "Lt. Safiullah (Shaheed) Education Academy, Quetta",
+  TAGLINE: "Annual Result Portal",
+  EXAM: "Annual Examination 2026",
+  LOADER_IMAGE: "loader.png",   // loader wali tasveer (isi folder me rakhein)
+  LOGO: "",                      // optional: chhota logo, jaise "logo.png"
+  NO_GRADE_GPA: ["Class 10","Class 12"],   // in classes me Grade aur GPA nahi dikhenge
+  SUBJECT_TOTAL: 60,            // har subject ke total marks (progress bar ke liye)
+  MIN_LOADING_MS: 4000,
+  MARQUEE: "Welcome to Lt. Safiullah (Shaheed) Education Academy, Quetta — Learning Today, Leading Tomorrow. Our dedicated faculty, modern labs and disciplined environment help every student reach their full potential. Admissions are open for the new session. Congratulations to all successful students!"
+};
+</script>
+
+<div id="loader">
+  <img id="loadImg" alt="Lt. Safiullah (Shaheed) Education Academy Quetta - Result Portal">
+  <div class="ld">Loading your data...<div class="track"><i></i></div></div>
+</div>
+
+<div id="mainView">
+  <header>
+    <img id="logo" class="logo hide" alt="">
+    <h1 id="acName"></h1>
+    <p id="tagline"></p>
+  </header>
+  <div class="wrap">
+    <div class="search">
+      <div><label for="cls">Select class</label><select id="cls"></select></div>
+      <div><label for="q">Name, roll number or serial number</label><input id="q" placeholder="e.g. Ali Khan or 12" autocomplete="off"></div>
+      <button class="btn" id="go">Search result</button>
+    </div>
+    <div id="msg" role="alert"></div>
+    <div class="marquee"><span id="mq"></span></div>
+    <div id="matches"></div>
+  </div>
+  <footer id="foot"></footer>
+</div>
+
+<div id="resultView" class="hide">
+  <div class="wrap">
+    <div class="bar">
+      <button class="back" id="back"><span style="font-size:1.5rem">&#8592;</span> Back to main page</button>
+      <button class="print" id="print">&#128424; Print result</button>
+    </div>
+    <div class="sheet" id="sheet"></div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let dataReady=null,dataError="";
+const DB = {};           // class -> rows
+const SUBJECTS = ["Physics","Chemistry","Bio","English","Math","Computer"];
+const norm = s => String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+
+// ---- CSV parser ----
+function parseCSV(t){
+  const rows=[];let r=[],c="",q=false;
+  for(let i=0;i<t.length;i++){
+    const ch=t[i];
+    if(q){ if(ch=='"'){ if(t[i+1]=='"'){c+='"';i++;} else q=false; } else c+=ch; }
+    else if(ch=='"') q=true;
+    else if(ch==","){r.push(c);c="";}
+    else if(ch=="\n"){r.push(c);rows.push(r);r=[];c="";}
+    else if(ch!="\r") c+=ch;
+  }
+  if(c!==""||r.length){r.push(c);rows.push(r);}
+  return rows;
+}
+const KEY = {  // header -> field
+  s:"sn", sno:"sn", sr:"sn", serial:"sn", rollno:"sn", roll:"sn",
+  name:"name", gaurdiansname:"guardian", guardiansname:"guardian", guardian:"guardian", fathername:"guardian",
+  totalmarks:"total", obtainedmarks:"obtained", percentage:"pct", descriptor:"descriptor",
+  position:"position", grade:"grade", gpa:"gpa"
+};
+function toRows(csv){
+  const all=parseCSV(csv).filter(r=>r.some(x=>x.trim()!==""));
+  if(!all.length) return [];
+  const heads=all[0].map(h=>norm(h));
+  return all.slice(1).map(r=>{
+    const o={marks:{}};
+    heads.forEach((h,i)=>{
+      const v=(r[i]||"").trim();
+      const sub=SUBJECTS.find(s=>norm(s)===h);
+      if(sub) o.marks[sub]=v; else if(KEY[h]) o[KEY[h]]=v;
+    });
+    return o;
+  }).filter(o=>o.name);
+}
+async function loadTab(cls){
+  const url=`https://docs.google.com/spreadsheets/d/${CONFIG.SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(CONFIG.TABS[cls])}`;
+  const res=await fetch(url);
+  if(!res.ok) throw new Error("HTTP "+res.status);
+  DB[cls]=toRows(await res.text());
+}
+
+// ---- Init ----
+function init(){
+  document.title=CONFIG.ACADEMY+" | Result Portal";
+  $("acName").textContent=CONFIG.ACADEMY;
+  $("tagline").textContent=CONFIG.TAGLINE;
+  $("mq").textContent=CONFIG.MARQUEE+"   \u2605   "+CONFIG.MARQUEE;
+  $("foot").textContent="\u00a9 "+new Date().getFullYear()+" "+CONFIG.ACADEMY+". Results are subject to verification by the school office.";
+  $("loadImg").src=CONFIG.LOADER_IMAGE;
+  $("loadImg").onerror=e=>e.target.classList.add("hide");
+  if(CONFIG.LOGO){$("logo").src=CONFIG.LOGO;$("logo").classList.remove("hide");}
+  $("cls").innerHTML=Object.keys(CONFIG.TABS).map(c=>`<option>${c}</option>`).join("");
+  setTimeout(()=>$("loader").classList.add("hide"),CONFIG.MIN_LOADING_MS);
+  if(CONFIG.SHEET_ID.startsWith("YAHAN")){dataError="Please add your Google Sheet ID in CONFIG at the top of index.html.";$("msg").textContent=dataError;return;}
+  dataReady=Promise.all(Object.keys(CONFIG.TABS).map(loadTab)).catch(()=>{
+    dataError="Could not load data. Make sure the sheet is shared as 'Anyone with the link can view' and the tab names in CONFIG match exactly.";
+    $("msg").textContent=dataError;
+  });
+}
+
+// ---- Search ----
+async function search(){
+  $("msg").textContent="";$("matches").innerHTML="";
+  if(dataReady){$("msg").style.color="var(--green)";$("msg").textContent="Loading data, please wait...";await dataReady;$("msg").style.color="";$("msg").textContent="";}
+  if(dataError){$("msg").textContent=dataError;return;}
+  const cls=$("cls").value,q=$("q").value.trim();
+  if(!q){$("msg").textContent="Enter a name, roll number or serial number.";return;}
+  const nq=norm(q);
+  const exact=DB[cls].filter(r=>String(r.sn).trim()===q);
+  const found=exact.length?exact:DB[cls].filter(r=>norm(r.name).includes(nq));
+  if(!found.length){$("msg").textContent="No result found in "+cls+". Check the spelling or number and try again.";return;}
+  if(found.length===1) show(cls,found[0]);
+  else{
+    $("matches").innerHTML="";
+    found.slice(0,30).forEach(r=>{
+      const b=document.createElement("button");b.className="match";
+      b.innerHTML=`<span><b>${esc(r.name)}</b><br><small>Guardian: ${esc(r.guardian||"-")}</small></span><span>S# ${esc(r.sn||"-")}</span>`;
+      b.onclick=()=>show(cls,r);$("matches").appendChild(b);
+    });
+  }
+}
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+// ---- Result ----
+function show(cls,r){
+  const subs=SUBJECTS.filter(s=>r.marks[s]!==undefined&&r.marks[s]!=="");
+  const rows=subs.map(s=>{
+    const m=parseFloat(r.marks[s]);const p=isNaN(m)?0:Math.min(100,m/CONFIG.SUBJECT_TOTAL*100);
+    return `<tr><td>${s==="Bio"?"Biology":s==="Math"?"Mathematics":s==="Computer"?"Computer Science":s}</td><td class="num">${esc(r.marks[s])}</td><td><div class="meter"><i style="width:${p}%"></i></div></td></tr>`;
+  }).join("");
+  const pct=r.pct?(String(r.pct).includes("%")?r.pct:r.pct+"%"):"-";
+  $("sheet").innerHTML=`
+   <div class="top"><h2>${esc(CONFIG.ACADEMY)}</h2><p>${esc(CONFIG.EXAM)} &mdash; Result Card</p></div>
+   <div class="body">
+    <div class="info">
+      <div><small>Student name</small><b>${esc(r.name)}</b></div>
+      <div><small>Guardian's name</small><b>${esc(r.guardian||"-")}</b></div>
+      <div><small>Class</small><b>${esc(cls)}</b></div>
+      <div><small>Serial / roll number</small><b>${esc(r.sn||"-")}</b></div>
+    </div>
+    <table><thead><tr><th>Subject</th><th>Marks</th><th>Performance</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="stats">
+      <div class="stat"><small>Total marks</small><b>${esc(r.total||"-")}</b></div>
+      <div class="stat"><small>Obtained marks</small><b>${esc(r.obtained||"-")}</b></div>
+      <div class="stat hl"><small>Percentage</small><b>${esc(pct)}</b></div>
+      ${CONFIG.NO_GRADE_GPA.includes(cls)?"":`<div class="stat"><small>Grade</small><b>${esc(r.grade||"-")}</b></div>
+      <div class="stat"><small>GPA</small><b>${esc(r.gpa||"-")}</b></div>`}
+      <div class="stat"><small>Position</small><b>${esc(r.position||"-")}</b></div>
+    </div>
+    ${r.descriptor?`<div class="desc">${esc(r.descriptor)}</div>`:""}
+    <div class="sign"><span>Class teacher</span><span>Principal</span></div>
+   </div>`;
+  $("mainView").classList.add("hide");$("resultView").classList.remove("hide");scrollTo(0,0);
+}
+
+$("go").onclick=search;
+$("q").addEventListener("keydown",e=>{if(e.key==="Enter")search();});
+$("back").onclick=()=>{$("resultView").classList.add("hide");$("mainView").classList.remove("hide");$("q").value="";$("matches").innerHTML="";scrollTo(0,0);};
+$("print").onclick=()=>window.print();
+init();
+</script>
+</body>
+</html>
